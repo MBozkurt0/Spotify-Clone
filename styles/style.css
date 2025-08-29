@@ -1,0 +1,358 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+aside {
+  background-color: #282828;
+  padding: 8px;
+  border-radius: 10px;
+}
+@media (max-width: 992px) {
+  aside span {
+    display: none;
+    text-align: center;
+  }
+}
+@media (max-width: 1200px) {
+  aside {
+    padding: 20px 10px;
+  }
+}
+aside figure {
+  display: flex;
+  align-items: center;
+  -moz-column-gap: 10px;
+       column-gap: 10px;
+}
+aside figure img {
+  width: 40px;
+}
+aside figure span {
+  font-size: 20px;
+  color: #1db954;
+}
+aside nav {
+  display: flex;
+  flex-direction: column;
+  margin-top: 25px;
+  row-gap: 20px;
+}
+aside nav a {
+  display: flex;
+  align-items: center;
+  -moz-column-gap: 7px;
+       column-gap: 7px;
+  padding: 5px;
+  color: rgba(255, 255, 255, 0.78);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-size: 12px;
+}
+aside nav a:hover {
+  background-color: #1db954;
+  color: black;
+}
+@media (max-width: 992px) {
+  aside nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+@media (max-width: 992px) {
+  aside nav a i {
+    font-size: 18px;
+  }
+}
+
+.main {
+  background-color: #282828;
+  padding: 8px 10px;
+  border-radius: 10px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.main header {
+  background-color: black;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-radius: 7px;
+  gap: 20px;
+}
+.main header form {
+  width: 100%;
+  max-width: 350px;
+  box-shadow: 0 0 15px rgba(94, 94, 94, 0.763);
+  padding: 5px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 768px) {
+  .main header form {
+    max-width: unset !important;
+  }
+}
+.main header form input {
+  background: transparent;
+  padding: 4px;
+  width: 100%;
+  color: rgba(255, 255, 255, 0.78);
+}
+.main header form button {
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  margin-right: 8px;
+  cursor: pointer;
+}
+@media (max-width: 768px) {
+  .main header nav {
+    display: none;
+  }
+}
+.main header nav a {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  margin-left: 3px;
+}
+.main section {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+.main section #music-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+.main section #music-list .card {
+  padding: 5px;
+  background-color: #121212;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  border-radius: 5px;
+  height: -moz-fit-content;
+  height: fit-content;
+}
+.main section #music-list .card:hover .play {
+  opacity: 1;
+  bottom: 20px;
+}
+.main section #music-list .card figure {
+  position: relative;
+}
+.main section #music-list .card figure img {
+  width: 100%;
+  border-radius: 5px;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.main section #music-list .card figure .play {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 40px;
+  font-size: 20px;
+  background-color: #1db954;
+  position: absolute;
+  right: 0;
+  bottom: -20px;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+.main section #music-list .card figure .play:hover {
+  transform: rotate(360deg);
+  background-color: #0f6d32;
+  scale: 1.1;
+}
+.main section #music-list .card figure .play i {
+  pointer-events: none;
+}
+.main section #music-list .card .card-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  margin-bottom: 15px;
+}
+.player-image {
+  display: flex;
+  align-items: center;
+  -moz-column-gap: 13px;
+       column-gap: 13px;
+}
+.player-image img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+}
+.player-image .player-info #music-title {
+  font-size: 18px;
+  font-weight: 400;
+}
+.player-image .player-info #artist-title {
+  font-size: 16px;
+  font-weight: 300;
+}
+.player-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+@media (max-width: 992px) {
+  .player-icons {
+    display: none;
+  }
+}
+.player-icons a {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 16px;
+}
+.player-controls {
+  width: 350px;
+}
+@media (max-width: 992px) {
+  .player-controls {
+    width: 60%;
+  }
+}
+.player .animate {
+  animation: turn 4s infinite linear;
+}
+
+@keyframes turn {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  text-decoration: none;
+}
+
+body {
+  background-color: black;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.layout {
+  display: flex;
+  padding: 20px 10px;
+  height: calc(100vh - 80px);
+  gap: 20px;
+}
+
+/* From Uiverse.io by alexruix */
+.loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  --cell-size: 52px;
+  --cell-spacing: 1px;
+  --cells: 3;
+  --total-size: calc(
+    var(--cells) * (var(--cell-size) + 2 * var(--cell-spacing))
+  );
+  display: flex;
+  flex-wrap: wrap;
+  width: var(--total-size);
+  height: var(--total-size);
+}
+
+.cell {
+  flex: 0 0 var(--cell-size);
+  margin: var(--cell-spacing);
+  background-color: transparent;
+  box-sizing: border-box;
+  border-radius: 4px;
+  animation: 1.5s ripple ease infinite;
+}
+
+.cell.d-1 {
+  animation-delay: 100ms;
+}
+
+.cell.d-2 {
+  animation-delay: 200ms;
+}
+
+.cell.d-3 {
+  animation-delay: 300ms;
+}
+
+.cell.d-4 {
+  animation-delay: 400ms;
+}
+
+.cell:nth-child(1) {
+  --cell-color: #00ff87;
+}
+
+.cell:nth-child(2) {
+  --cell-color: #0cfd95;
+}
+
+.cell:nth-child(3) {
+  --cell-color: #17fba2;
+}
+
+.cell:nth-child(4) {
+  --cell-color: #23f9b2;
+}
+
+.cell:nth-child(5) {
+  --cell-color: #30f7c3;
+}
+
+.cell:nth-child(6) {
+  --cell-color: #3df5d4;
+}
+
+.cell:nth-child(7) {
+  --cell-color: #45f4de;
+}
+
+.cell:nth-child(8) {
+  --cell-color: #53f1f0;
+}
+
+.cell:nth-child(9) {
+  --cell-color: #60efff;
+}
+
+/*Animation*/
+@keyframes ripple {
+  0% {
+    background-color: transparent;
+  }
+  30% {
+    background-color: var(--cell-color);
+  }
+  60% {
+    background-color: transparent;
+  }
+  100% {
+    background-color: transparent;
+  }
+}/*# sourceMappingURL=style.css.map */

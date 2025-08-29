@@ -1,0 +1,56 @@
+aside {
+  background-color: $grayColor;
+  padding: 8px;
+  border-radius: 10px;
+  @include lg {
+    span {
+      display: none;
+      text-align: center;
+    }
+  }
+  @include xl {
+    padding: 20px 10px;
+  }
+  figure {
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+    img {
+      width: 40px;
+    }
+    span {
+      font-size: 20px;
+      color: $greenColor;
+    }
+  }
+  nav {
+    display: flex;
+    flex-direction: column;
+    margin-top: 25px;
+    row-gap: 20px;
+    a {
+      display: flex;
+      align-items: center;
+      column-gap: 7px;
+      padding: 5px;
+      color: $textColor;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-size: 12px;
+      &:hover {
+        background-color: $greenColor;
+        color: black;
+      }
+      @include lg {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      i {
+        @include lg {
+          font-size: 18px;
+        }
+      }
+    }
+  }
+}

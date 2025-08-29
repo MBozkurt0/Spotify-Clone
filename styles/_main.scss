@@ -1,0 +1,113 @@
+.main {
+  background-color: $grayColor;
+  padding: 8px 10px;
+  border-radius: 10px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  header {
+    background-color: black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-radius: 7px;
+    gap: 20px;
+    form {
+      width: 100%;
+      max-width: 350px;
+      box-shadow: 0 0 15px rgba(94, 94, 94, 0.763);
+      padding: 5px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      @include md {
+        max-width: unset !important;
+      }
+      input {
+        background: transparent;
+        padding: 4px;
+        width: 100%;
+        color: $textColor;
+      }
+      button {
+        background-color: transparent;
+        color: $textColor;
+        font-size: 14px;
+        margin-right: 8px;
+        cursor: pointer;
+      }
+    }
+    nav {
+      @include md {
+        display: none;
+      }
+      a {
+        color: $textColor;
+        font-size: 12px;
+        margin-left: 3px;
+      }
+    }
+  }
+  section {
+    height: 100%;
+    width: 100%;
+
+    overflow-x: hidden;
+    #music-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+      .card {
+        padding: 5px;
+        background-color: #121212;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        border-radius: 5px;
+        height: fit-content;
+        &:hover .play {
+          opacity: 1;
+          bottom: 20px;
+        }
+        figure {
+          position: relative;
+          img {
+            width: 100%;
+            border-radius: 5px;
+            object-fit: cover;
+          }
+          .play {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 40px;
+            font-size: 20px;
+            background-color: $greenColor;
+            position: absolute;
+            right: 0;
+            bottom: -20px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            &:hover {
+              transform: rotate(360deg);
+              background-color: #0f6d32;
+              scale: 1.1;
+            }
+            i {
+              pointer-events: none;
+            }
+          }
+        }
+        .card-info {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+      }
+    }
+  }
+}
